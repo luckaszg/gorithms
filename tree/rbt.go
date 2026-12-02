@@ -130,6 +130,10 @@ func (tree *RBTree) RightRotate(x *RBTreeNode) {
 	x.Parent = y
 }
 
+func isRed(n *RBTreeNode) bool {
+	return n != nil && n.Color
+}
+
 func (tree *RBTree) Delete(key []byte) {
 	z := BST(tree.Root, key)
 
@@ -139,13 +143,15 @@ func (tree *RBTree) Delete(key []byte) {
 
 	y := z
 	originalColor := y.Color
-	var x *RBTreeNode
+	var x, xParent *RBTreeNode
 
 	if (z.Left == nil) {
 		x = z.Right
+		xParent = z.Parent
 		tree.Transplant(z, z.Right)
 	} else if (z.Right == nil) {
 		x = z.Left
+		xParent = z.Parent
 		tree.Transplant(z, z.Left)
 	} else {
 		y = tree.Minimum(z.Right)
@@ -153,8 +159,9 @@ func (tree *RBTree) Delete(key []byte) {
 		x = y.Right
 
 		if (y.Parent == z) {
-			x.Parent = y
+			xParent = y
 		} else {
+			xParent = y.Parent
 			tree.Transplant(y, y.Right)
 			y.Right = z.Right
 			y.Right.Parent = y
@@ -166,63 +173,69 @@ func (tree *RBTree) Delete(key []byte) {
 		y.Color = z.Color
 	}
 	if (!originalColor) {
-		tree.DeleteFixup(x)
+		tree.DeleteFixup(x, xParent)
 	}
 }
 
-func (tree *RBTree) DeleteFixup(x *RBTreeNode) {
-	for (x != tree.Root && !x.Color) {
-		if (x == x.Parent.Left) {
-			sibling := x.Parent.Right
-			if (sibling.Color) {
+func (tree *RBTree) DeleteFixup(x, parent *RBTreeNode) {
+	for (x != tree.Root && !isRed(x)) {
+		if (x == parent.Left) {
+			sibling := parent.Right
+			if (isRed(sibling)) {
 				sibling.Color = false
-				x.Parent.Color = true
-				tree.LeftRotate(x.Parent)
-				sibling = x.Parent.Right
+				parent.Color = true
+				tree.LeftRotate(parent)
+				sibling = parent.Right
 			}
-			if (!sibling.Left.Color && !sibling.Right.Color) {
+			if (!isRed(sibling.Left) && !isRed(sibling.Right)) {
 				sibling.Color = true
-				x = x.Parent
+				x = parent
+				parent = x.Parent
 			} else {
-				if (!sibling.Right.Color) {
+				if (!isRed(sibling.Right)) {
 					sibling.Left.Color = false
 					sibling.Color = true
 					tree.RightRotate(sibling)
-					sibling = x.Parent.Right
+					sibling = parent.Right
 				}
-				sibling.Color = x.Parent.Color
-				x.Parent.Color = false
+				sibling.Color = parent.Color
+				parent.Color = false
 				sibling.Right.Color = false
-				tree.LeftRotate(x.Parent)
+				tree.LeftRotate(parent)
 				x = tree.Root
+				parent = nil
 			}
 		} else {
-			sibling := x.Parent.Left
-			if (sibling.Color) {
+			sibling := parent.Left
+			if (isRed(sibling)) {
 				sibling.Color = false
-				x.Parent.Color = true
-				tree.RightRotate(x.Parent)
-				sibling = x.Parent.Left
+				parent.Color = true
+				tree.RightRotate(parent)
+				sibling = parent.Left
 			}
-			if (!sibling.Right.Color && !sibling.Left.Color) {
+			if (!isRed(sibling.Right) && !isRed(sibling.Left)) {
 				sibling.Color = true
-				x = x.Parent
+				x = parent
+				parent = x.Parent
 			} else {
-				if(!sibling.Left.Color) {
+				if (!isRed(sibling.Left)) {
 					sibling.Right.Color = false
 					sibling.Color = true
 					tree.LeftRotate(sibling)
-					sibling = x.Parent.Left
+					sibling = parent.Left
 				}
-				sibling.Color = x.Parent.Color
-				x.Parent.Color = false
+				sibling.Color = parent.Color
+				parent.Color = false
 				sibling.Left.Color = false
-				tree.RightRotate(x.Parent)
+				tree.RightRotate(parent)
 				x = tree.Root
+				parent = nil
 			}
 		}
 	}
-	x.Color = false
+	if (x != nil) {
+		x.Color = false
+	}
 }
 
 func (tree *RBTree) Transplant(u, v *RBTreeNode) {
