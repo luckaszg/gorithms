@@ -50,10 +50,10 @@ func (tree  *RBTree) Insert(key, value []byte) {
 }
 
 func (tree *RBTree) InsertFixup(z *RBTreeNode) {
-	for(z.Parent.Color) {
+	for(z.Parent != nil && z.Parent.Color) {
 		if(z.Parent == z.Parent.Parent.Left) {
 			uncle := z.Parent.Parent.Right
-			if ((uncle.Color)) {
+			if (uncle != nil && uncle.Color) {
 				z.Parent.Color = false
 				uncle.Color = false
 				z.Parent.Parent.Color = true
@@ -70,7 +70,7 @@ func (tree *RBTree) InsertFixup(z *RBTreeNode) {
 			}
 		} else {
 			uncle := z.Parent.Parent.Left
-			if (uncle.Color) {
+			if (uncle != nil && uncle.Color) {
 				z.Parent.Color = false
 				uncle.Color = false
 				z.Parent.Parent.Color = true
@@ -131,6 +131,7 @@ func (tree *RBTree) RightRotate(x *RBTreeNode) {
 func (tree *RBTree) Delete(key []byte) {}
 
 func (tree *RBTree) Search(key []byte) *RBTreeNode {
+	BST()
 	return nil
 }
 
