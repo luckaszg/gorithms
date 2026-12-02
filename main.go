@@ -5,7 +5,7 @@ import (
 )
 
 func main() {
-	var rbTree *tree.RBTree
+	rbTree := &tree.RBTree{}
 
 	rbTree.Insert([]byte("key1"), []byte("value1"))
 	
