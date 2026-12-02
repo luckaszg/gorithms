@@ -1,4 +1,8 @@
 package tree
 
+import "fmt"
 
-func BST() {}
+
+func BST() {
+	fmt.Println("Binary Search Tree")
+}
