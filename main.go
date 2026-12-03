@@ -7,13 +7,17 @@ import (
 func main() {
 	rbTree := &tree.RBTree{}
 
-	rbTree.Insert([]byte("key1"), []byte("value1"))
+	rbTree.Insert([]byte{1}, []byte("value1"))
 	
-	rbTree.Insert([]byte("key2"), []byte("value2"))
+	rbTree.Insert([]byte{3}, []byte("value3"))
 	
-	rbTree.Insert([]byte("key3"), []byte("value3"))
+	rbTree.Insert([]byte{5}, []byte("value5"))
 
-	rbTree.Delete([]byte("key1"))
+	rbTree.Insert([]byte{2}, []byte("value2"))
+
+	rbTree.Insert([]byte{4}, []byte("value4"))
+
+	// rbTree.Delete([]byte{1})
 
 	rbTree.Print()
 }
