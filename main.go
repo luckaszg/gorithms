@@ -1,7 +1,7 @@
 package main
 
 import (
-	"gorithms/tree"
+	"github.com/luckaszg/gorithms/tree"
 )
 
 func main() {
