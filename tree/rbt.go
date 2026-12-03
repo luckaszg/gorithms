@@ -262,4 +262,6 @@ func (tree *RBTree) Search(key []byte) *RBTreeNode {
 	return BST(tree.Root, key)
 }
 
-func (tree *RBTree) Print() {}
+func (tree *RBTree) Print() {
+	DFS(tree.Root)
+}
