@@ -20,3 +20,13 @@ func BST(tree *RBTreeNode, key []byte) *RBTreeNode {
 	}
 	return nil
 }
+
+func DFS(tree *RBTreeNode) {
+	if (tree == nil) {
+		return
+	}
+	DFS(tree.Left)
+	// cast bytes to string for printing
+	println(string(tree.K), string(tree.V))
+	DFS(tree.Right)
+}
